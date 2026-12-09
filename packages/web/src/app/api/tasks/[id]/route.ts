@@ -7,7 +7,8 @@ async function getAuthenticatedUserId(): Promise<string | null> {
     return session?.user?.sub ?? null;
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const userId = await getAuthenticatedUserId();
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -23,7 +24,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
               TO_CHAR(due_date, 'YYYY-MM-DD') AS due_date,
               TO_CHAR(due_time, 'HH24:MI') AS due_time,
               created_at`,
-            [title, description, status, priority ?? null, due_date ?? null, due_time ?? null, params.id, userId]
+            [title, description, status, priority ?? null, due_date ?? null, due_time ?? null, id, userId]
         );
         if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
         return NextResponse.json({ task: result.rows[0] });
@@ -33,14 +34,15 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     }
 }
 
-export async function DELETE(_request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const userId = await getAuthenticatedUserId();
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const pool = getPool();
     const result = await pool.query(
         `DELETE FROM tasks WHERE id=$1 AND user_id=$2 RETURNING id`,
-        [params.id, userId]
+        [id, userId]
     );
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     return NextResponse.json({ success: true });

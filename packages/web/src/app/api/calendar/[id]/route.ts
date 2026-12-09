@@ -18,7 +18,8 @@ function parseScope(v: unknown): Scope {
     return v === 'following' || v === 'all' ? v : 'this';
 }
 
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const userId = await getAuthenticatedUserId();
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -30,7 +31,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
 
         const existing = await pool.query(
             `SELECT id, series_id, start_time FROM calendar_events WHERE id=$1 AND user_id=$2`,
-            [params.id, userId]
+            [id, userId]
         );
         if (existing.rows.length === 0) {
             return NextResponse.json({ error: 'Not found' }, { status: 404 });
@@ -47,7 +48,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
                      updated_at=NOW()
                  WHERE id=$6 AND user_id=$7
                  RETURNING id, title, description, start_time, end_time, color, series_id`,
-                [title, description, start_time, end_time, color, params.id, userId]
+                [title, description, start_time, end_time, color, id, userId]
             );
             return NextResponse.json({ event: result.rows[0] });
         }
@@ -79,7 +80,7 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
                AND (NOT e.detached OR e.id = $8)
                AND ($9::timestamptz IS NULL OR e.start_time >= $9::timestamptz)
              RETURNING e.id`,
-            [title, description, color, start_time, end_time, seriesId, userId, params.id, boundary]
+            [title, description, color, start_time, end_time, seriesId, userId, id, boundary]
         );
 
         return NextResponse.json({ updated: result.rowCount, series_id: seriesId });
@@ -89,7 +90,8 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
     }
 }
 
-export async function DELETE(request: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const userId = await getAuthenticatedUserId();
     if (!userId) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -100,7 +102,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
 
         const existing = await pool.query(
             `SELECT id, series_id, start_time FROM calendar_events WHERE id=$1 AND user_id=$2`,
-            [params.id, userId]
+            [id, userId]
         );
         if (existing.rows.length === 0) {
             return NextResponse.json({ error: 'Not found' }, { status: 404 });
@@ -110,7 +112,7 @@ export async function DELETE(request: NextRequest, { params }: { params: { id: s
         if (applyTo === 'this' || !seriesId) {
             await pool.query(
                 `DELETE FROM calendar_events WHERE id=$1 AND user_id=$2`,
-                [params.id, userId]
+                [id, userId]
             );
             return NextResponse.json({ success: true, deleted: 1 });
         }

@@ -1,11 +1,6 @@
-import dynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
 import { getSessionSafe } from '@/lib/auth0';
-
-const AudioClient = dynamic(
-    () => import('./AudioClient').then(m => m.AudioClient),
-    { ssr: false }
-);
+import { AudioClient } from './AudioClientLazy';
 
 export const metadata = {
     title: 'Audio',

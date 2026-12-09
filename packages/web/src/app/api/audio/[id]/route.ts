@@ -8,7 +8,8 @@ function validBlob(value: unknown): boolean {
 }
 
 /** Renames a track and/or moves it to another folder. The name arrives encrypted. */
-export async function PUT(request: NextRequest, { params }: { params: { id: string } }) {
+export async function PUT(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const session = await getUserSession();
     if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -36,20 +37,21 @@ export async function PUT(request: NextRequest, { params }: { params: { id: stri
          WHERE id=$3 AND user_id=$4
          RETURNING id, folder_id, title_enc, duration_seconds, mime_type,
                    size_bytes, sort_order, enc_v, created_at`,
-        [title_enc, folder_id ?? null, params.id, session.user.sub]
+        [title_enc, folder_id ?? null, id, session.user.sub]
     );
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
     return NextResponse.json({ track: result.rows[0] });
 }
 
-export async function DELETE(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function DELETE(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const session = await getUserSession();
     if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
     const pool = getPool();
     const result = await pool.query(
         'DELETE FROM audio_tracks WHERE id=$1 AND user_id=$2 RETURNING r2_key',
-        [params.id, session.user.sub]
+        [id, session.user.sub]
     );
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 

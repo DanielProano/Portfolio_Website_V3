@@ -3,8 +3,6 @@
 import { useState, useEffect, useRef, ReactNode } from 'react';
 import { AppBar, Toolbar, Typography, Button, Box, Select, MenuItem, IconButton, SelectChangeEvent } from '@mui/material';
 import { useRouter } from 'next/navigation';
-import GitHubIcon from '@mui/icons-material/GitHub';
-import LinkedInIcon from '@mui/icons-material/LinkedIn';
 import AccountCircleIcon from '@mui/icons-material/AccountCircle';
 
 const navButtonStyle = {
@@ -110,26 +108,21 @@ export function TopBar({ authButton, isLoggedIn }: { authButton?: ReactNode; isL
                         Home
                     </Button>
 
-                    <Button
-                        sx={navButtonStyle}
-                        onClick={() => { router.push('/research'); setSelectedOption(''); }}
-                    >
-                        Research
-                    </Button>
-
-                    <Select
-                        value={selectedOption}
-                        onChange={handleSelectChange}
-                        displayEmpty
-                        sx={dropDownStyle}
-                        renderValue={() => 'Projects'}
-                        open={openProjectMenu}
-                        onOpen={() => setOpenProjectMenu(true)}
-                        onClose={() => setOpenProjectMenu(false)}
-                    >
-                        <MenuItem value="chess/board">Chess</MenuItem>
-                        <MenuItem value="password/login">Password Manager</MenuItem>
-                    </Select>
+                    {isLoggedIn && (
+                        <Select
+                            value={selectedOption}
+                            onChange={handleSelectChange}
+                            displayEmpty
+                            sx={dropDownStyle}
+                            renderValue={() => 'Projects'}
+                            open={openProjectMenu}
+                            onOpen={() => setOpenProjectMenu(true)}
+                            onClose={() => setOpenProjectMenu(false)}
+                        >
+                            <MenuItem value="chess/board">Chess</MenuItem>
+                            <MenuItem value="password/login">Password Manager</MenuItem>
+                        </Select>
+                    )}
 
                     {isLoggedIn && (
                         <Select
@@ -153,42 +146,6 @@ export function TopBar({ authButton, isLoggedIn }: { authButton?: ReactNode; isL
 
                 {/* Column 3: Actions — right-aligned */}
                 <Box sx={{ display: 'flex', justifyContent: 'flex-end', alignItems: 'center', gap: { xs: 0, sm: 1, md: 2 } }}>
-                    <Button
-                        component="a"
-                        href="/coming_soon.pdf"
-                        download
-                        variant="outlined"
-                        size="small"
-                        sx={{
-                            display: { xs: 'none', sm: 'inline-flex' },
-                            color: '#90b4e8',
-                            borderColor: '#3d5280',
-                            textTransform: 'none',
-                            fontWeight: 600,
-                            fontSize: { sm: '0.8rem', md: '0.95rem' },
-                            px: { sm: 1, md: 2 },
-                            '&:hover': { borderColor: '#90b4e8', backgroundColor: '#2d3f5e' },
-                        }}
-                    >
-                        Resume
-                    </Button>
-
-                    <IconButton
-                        href="https://github.com/DanielProano"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={{ ...iconStyle, p: { md: 1 }, display: { xs: 'none', sm: 'none', md: 'inline-flex' } }}
-                    >
-                        <GitHubIcon fontSize="small" />
-                    </IconButton>
-                    <IconButton
-                        href="https://www.linkedin.com/in/daniel-proano-20976b32a/"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        sx={{ ...iconStyle, p: { md: 1 }, display: { xs: 'none', sm: 'none', md: 'inline-flex' } }}
-                    >
-                        <LinkedInIcon fontSize="small" />
-                    </IconButton>
                     {authButton ?? (
                         <IconButton href="/auth/login" sx={{ ...iconStyle, p: { xs: 0.25, sm: 0.75, md: 1 } }}>
                             <AccountCircleIcon fontSize="small" />

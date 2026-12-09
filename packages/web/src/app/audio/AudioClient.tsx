@@ -12,7 +12,7 @@ import SkipNextIcon from '@mui/icons-material/SkipNext';
 import SkipPreviousIcon from '@mui/icons-material/SkipPrevious';
 import Replay10Icon from '@mui/icons-material/Replay10';
 import Forward10Icon from '@mui/icons-material/Forward10';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import VolumeUpIcon from '@mui/icons-material/VolumeUp';
 import VolumeOffIcon from '@mui/icons-material/VolumeOff';
 import AudiotrackIcon from '@mui/icons-material/Audiotrack';
@@ -974,7 +974,7 @@ export function AudioClient() {
                                                                                     value={draftFolderId}
                                                                                     onChange={e => setDraftFolderId(e.target.value as number)}
                                                                                     size="small" variant="standard"
-                                                                                    MenuProps={{ PaperProps: menuPaperSx }}
+                                                                                    MenuProps={{ slotProps: { paper: menuPaperSx } }}
                                                                                     sx={{
                                                                                         minWidth: 110, color: '#f0e8e8', fontSize: '0.8rem',
                                                                                         '&:before': { borderColor: '#4a5568' },
@@ -1193,7 +1193,7 @@ export function AudioClient() {
             {/* New / rename folder */}
             <Dialog
                 open={folderDialog !== null} onClose={() => setFolderDialog(null)} fullWidth maxWidth="xs"
-                PaperProps={{ sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } }}
+                slotProps={{ paper: { sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } } }}
             >
                 <DialogTitle sx={{ fontSize: '1.05rem', fontWeight: 700 }}>
                     {folderDialog?.mode === 'rename' ? 'Rename folder' : 'New folder'}
@@ -1226,7 +1226,7 @@ export function AudioClient() {
             {/* Name + folder before upload */}
             <Dialog
                 open={staged !== null} onClose={() => setStaged(null)} fullWidth maxWidth="xs"
-                PaperProps={{ sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } }}
+                slotProps={{ paper: { sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } } }}
             >
                 <DialogTitle sx={{ fontSize: '1.05rem', fontWeight: 700 }}>
                     {staged?.length === 1 ? 'Name this song' : `Name these ${staged?.length ?? 0} songs`}
@@ -1244,7 +1244,7 @@ export function AudioClient() {
                                 <InputLabel>Folder</InputLabel>
                                 <Select
                                     value={s.folderId} label="Folder"
-                                    MenuProps={{ PaperProps: menuPaperSx }}
+                                    MenuProps={{ slotProps: { paper: menuPaperSx } }}
                                     onChange={e => setStaged(prev => prev ? prev.map((p, j) => (j === i ? { ...p, folderId: e.target.value as number } : p)) : prev)}
                                 >
                                     {folders.map(f => <MenuItem key={f.id} value={f.id}>{f.name}</MenuItem>)}
@@ -1278,7 +1278,7 @@ export function AudioClient() {
             {/* Queue */}
             <Dialog
                 open={queueOpen} onClose={() => setQueueOpen(false)} fullWidth maxWidth="xs"
-                PaperProps={{ sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } }}
+                slotProps={{ paper: { sx: { backgroundColor: '#1a2030', color: '#f0e8e8', backgroundImage: 'none' } } }}
             >
                 <DialogTitle sx={{ fontSize: '1.05rem', fontWeight: 700, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
                     Queue

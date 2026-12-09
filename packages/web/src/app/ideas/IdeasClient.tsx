@@ -8,7 +8,7 @@ import {
 } from '@mui/material';
 import AddIcon from '@mui/icons-material/Add';
 import CheckIcon from '@mui/icons-material/Check';
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutline';
+import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlineOutlined';
 import EditOutlinedIcon from '@mui/icons-material/EditOutlined';
 import DragIndicatorIcon from '@mui/icons-material/DragIndicator';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
@@ -521,7 +521,7 @@ export function IdeasClient({ canEdit }: { canEdit: boolean }) {
                                                                                 value={draftFolderId}
                                                                                 onChange={e => setDraftFolderId(e.target.value as number)}
                                                                                 size="small" variant="standard"
-                                                                                MenuProps={{ PaperProps: menuPaperSx }}
+                                                                                MenuProps={{ slotProps: { paper: menuPaperSx } }}
                                                                                 sx={{
                                                                                     minWidth: 110, color: '#f0e8e8', fontSize: '0.8rem',
                                                                                     '&:before': { borderColor: '#4a5568' },
@@ -639,7 +639,7 @@ export function IdeasClient({ canEdit }: { canEdit: boolean }) {
             {/* New / rename folder */}
             <Dialog
                 open={folderDialog !== null} onClose={() => setFolderDialog(null)} fullWidth maxWidth="xs"
-                PaperProps={dialogPaperSx}
+                slotProps={{ paper: dialogPaperSx }}
             >
                 <DialogTitle sx={{ fontSize: '1.05rem', fontWeight: 700 }}>
                     {folderDialog?.mode === 'rename' ? 'Rename folder' : 'New folder'}
@@ -662,7 +662,7 @@ export function IdeasClient({ canEdit }: { canEdit: boolean }) {
             {/* New idea */}
             <Dialog
                 open={ideaDialogFolder !== null} onClose={() => setIdeaDialogFolder(null)} fullWidth maxWidth="xs"
-                PaperProps={dialogPaperSx}
+                slotProps={{ paper: dialogPaperSx }}
             >
                 <DialogTitle sx={{ fontSize: '1.05rem', fontWeight: 700 }}>New idea</DialogTitle>
                 <DialogContent>

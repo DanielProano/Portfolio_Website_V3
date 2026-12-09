@@ -1205,8 +1205,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                             fullWidth
                             size="small"
                             autoFocus
-                            InputLabelProps={{ sx: { color: '#aaa' } }}
-                            inputProps={{ style: { color: '#f0e8e8' } }}
+                            slotProps={{ inputLabel: { sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
                             sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                         />
                         <TextField
@@ -1215,8 +1214,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                             value={formData.date}
                             onChange={e => setFormData(f => ({ ...f, date: e.target.value }))}
                             size="small"
-                            InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                            inputProps={{ style: { color: '#f0e8e8' } }}
+                            slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
                             sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                         />
                         <Box sx={{ display: 'flex', gap: 2 }}>
@@ -1227,8 +1225,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                                 onChange={e => setFormData(f => ({ ...f, startTime: e.target.value }))}
                                 size="small"
                                 fullWidth
-                                InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                                inputProps={{ style: { color: '#f0e8e8' } }}
+                                slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
                                 sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                             />
                             <TextField
@@ -1238,8 +1235,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                                 onChange={e => setFormData(f => ({ ...f, endTime: e.target.value }))}
                                 size="small"
                                 fullWidth
-                                InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                                inputProps={{ style: { color: '#f0e8e8' } }}
+                                slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
                                 sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                             />
                         </Box>
@@ -1251,8 +1247,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                             rows={3}
                             fullWidth
                             size="small"
-                            InputLabelProps={{ sx: { color: '#aaa' } }}
-                            inputProps={{ style: { color: '#f0e8e8' } }}
+                            slotProps={{ inputLabel: { sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
                             sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                         />
                         {/* Recurrence is only offered on create — an existing occurrence
@@ -1266,8 +1261,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                                     onChange={e => setFormData(f => ({ ...f, repeat: e.target.value as Repeat }))}
                                     size="small"
                                     fullWidth
-                                    InputLabelProps={{ sx: { color: '#aaa' } }}
-                                    SelectProps={{ MenuProps: { PaperProps: { sx: { backgroundColor: '#2d3748', color: '#f0e8e8', backgroundImage: 'none' } } } }}
+                                    slotProps={{ inputLabel: { sx: { color: '#aaa' } }, select: { MenuProps: { slotProps: { paper: { sx: { backgroundColor: '#2d3748', color: '#f0e8e8', backgroundImage: 'none' } } } } } }}
                                     sx={{
                                         '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } },
                                         '& .MuiSelect-select': { color: '#f0e8e8' },
@@ -1287,9 +1281,7 @@ export function CalendarClient({ canEdit }: { canEdit: boolean }) {
                                         size="small"
                                         fullWidth
                                         helperText="Leave empty to repeat indefinitely"
-                                        InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                                        inputProps={{ style: { color: '#f0e8e8' } }}
-                                        FormHelperTextProps={{ sx: { color: '#4a5568', fontSize: '0.7rem', ml: 0 } }}
+                                        slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } }, formHelperText: { sx: { color: '#4a5568', fontSize: '0.7rem', ml: 0 } } }}
                                         sx={{ '& .MuiOutlinedInput-root': { '& fieldset': { borderColor: '#4a5568' } } }}
                                     />
                                 )}

@@ -443,11 +443,11 @@ export function TasksClient({ canEdit }: { canEdit: boolean }) {
                         <TextField label="Title" value={formData.title}
                             onChange={e => setFormData(f => ({ ...f, title: e.target.value }))}
                             fullWidth size="small" autoFocus
-                            InputLabelProps={{ sx: { color: '#aaa' } }} inputProps={{ style: { color: '#f0e8e8' } }} sx={inputSx} />
+                            slotProps={{ inputLabel: { sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }} sx={inputSx} />
                         <TextField label="Description" value={formData.description}
                             onChange={e => setFormData(f => ({ ...f, description: e.target.value }))}
                             multiline minRows={2} maxRows={4} fullWidth size="small"
-                            InputLabelProps={{ sx: { color: '#aaa' } }} inputProps={{ style: { color: '#f0e8e8' } }} sx={inputSx} />
+                            slotProps={{ inputLabel: { sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }} sx={inputSx} />
                         <FormControl size="small" fullWidth sx={inputSx}>
                             <InputLabel sx={{ color: '#aaa' }}>Status</InputLabel>
                             <Select value={formData.status} onChange={e => setFormData(f => ({ ...f, status: e.target.value as Task['status'] }))} label="Status" sx={{ color: '#f0e8e8' }}>
@@ -459,12 +459,12 @@ export function TasksClient({ canEdit }: { canEdit: boolean }) {
                         <Box sx={{ display: 'flex', gap: 2 }}>
                             <TextField label="Due Date" type="date" value={formData.due_date}
                                 onChange={e => setFormData(f => ({ ...f, due_date: e.target.value }))}
-                                size="small" fullWidth InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                                inputProps={{ style: { color: '#f0e8e8' } }} sx={inputSx} />
+                                size="small" fullWidth slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
+                                sx={inputSx} />
                             <TextField label="Due Time" type="time" value={formData.due_time}
                                 onChange={e => setFormData(f => ({ ...f, due_time: e.target.value }))}
-                                size="small" fullWidth InputLabelProps={{ shrink: true, sx: { color: '#aaa' } }}
-                                inputProps={{ style: { color: '#f0e8e8' } }} sx={inputSx} />
+                                size="small" fullWidth slotProps={{ inputLabel: { shrink: true, sx: { color: '#aaa' } }, htmlInput: { style: { color: '#f0e8e8' } } }}
+                                sx={inputSx} />
                         </Box>
                     </Box>
 

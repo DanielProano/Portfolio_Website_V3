@@ -1,0 +1,39 @@
+---
+title: "My experience developing an F1 Style Electric Rac Car"
+date: "2025-08-29"
+description: "A guide detailing everything you need to know to make Racecar firmware"
+---
+
+## Google Test 
+
+The modern C++ unit testing library. Here's a brief tutorial:
+
+
+## -Werror=conversion 
+
+I was assigned the task of enabling -Werror=conversion for our 
+monorepo's compiler. Under this flag, which I enabled by going to 
+
+```bash 
+firmware/cmake/toolchain.cmake 
+``` 
+
+and writing "-Werror=conversion" under:
+
+```c 
+set(C_Flags 
+    ...
+    "-Werror=conversion"
+    ...
+)
+``` 
+There were auto generated C files that I could not
+manuall change so I added them as an exception 
+
+```c 
+set_source_files_properties(
+    ${CAN_GEN_DIR}/fault_data.c PROPERTIES COMPILE_OPTIONS "-Wno-conversion;-Wno-float-conversion"
+)
+```
+
+

@@ -184,7 +184,7 @@ export default function VaultPage() {
                 ))}
             </Box>
 
-            <Dialog open={showPopup} onClose={() => setShowPopup(false)} PaperProps={{ sx: { backgroundColor: '#202733', color: '#fff', borderRadius: 3 } }}>
+            <Dialog open={showPopup} onClose={() => setShowPopup(false)} slotProps={{ paper: { sx: { backgroundColor: '#202733', color: '#fff', borderRadius: 3 } } }}>
                 <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     Add New Password
                     <IconButton onClick={() => setShowPopup(false)} sx={{ color: '#fff' }}><CloseIcon /></IconButton>
@@ -228,7 +228,7 @@ export default function VaultPage() {
                 </DialogContent>
             </Dialog>
 
-            <Dialog open={showDetailsPopup} onClose={() => setShowDetailsPopup(false)} PaperProps={{ sx: { backgroundColor: '#202733', color: '#fff', borderRadius: 3 } }}>
+            <Dialog open={showDetailsPopup} onClose={() => setShowDetailsPopup(false)} slotProps={{ paper: { sx: { backgroundColor: '#202733', color: '#fff', borderRadius: 3 } } }}>
                 <DialogTitle sx={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                     {currentEntry?.service_decoded}
                     <IconButton onClick={() => setShowDetailsPopup(false)} sx={{ color: '#fff' }}><CloseIcon /></IconButton>

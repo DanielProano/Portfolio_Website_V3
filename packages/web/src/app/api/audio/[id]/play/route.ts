@@ -9,7 +9,8 @@ const EXPIRES_IN = 3600;
  * Mints a short-lived presigned R2 URL. The audio bytes go browser <-> R2 directly
  * and never transit Vercel, which keeps this off Vercel's egress entirely.
  */
-export async function GET(_req: NextRequest, { params }: { params: { id: string } }) {
+export async function GET(_req: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+    const { id } = await params;
     const session = await getUserSession();
     if (!session) return NextResponse.json({ error: 'Unauthorized' }, { status: 401 });
 
@@ -21,7 +22,7 @@ export async function GET(_req: NextRequest, { params }: { params: { id: string 
     const result = await pool.query(
         `SELECT r2_key FROM audio_tracks
          WHERE id=$1 AND user_id=$2 AND status='ready'`,
-        [params.id, session.user.sub]
+        [id, session.user.sub]
     );
     if (result.rows.length === 0) return NextResponse.json({ error: 'Not found' }, { status: 404 });
 

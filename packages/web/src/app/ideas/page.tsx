@@ -1,11 +1,6 @@
-import dynamic from 'next/dynamic';
 import { redirect } from 'next/navigation';
 import { getSessionSafe } from '@/lib/auth0';
-
-const IdeasClient = dynamic(
-    () => import('./IdeasClient').then(m => m.IdeasClient),
-    { ssr: false }
-);
+import { IdeasClient } from './IdeasClientLazy';
 
 export default async function IdeasPage() {
     const session = await getSessionSafe();

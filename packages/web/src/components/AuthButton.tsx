@@ -47,12 +47,14 @@ export function AuthButton() {
                 anchorEl={anchorEl}
                 open={Boolean(anchorEl)}
                 onClose={handleClose}
-                PaperProps={{
-                    sx: {
-                        backgroundColor: '#3d4b66',
-                        color: '#f0e8e8',
-                        minWidth: 200,
-                        mt: 1,
+                slotProps={{
+                    paper: {
+                        sx: {
+                            backgroundColor: '#3d4b66',
+                            color: '#f0e8e8',
+                            minWidth: 200,
+                            mt: 1,
+                        }
                     }
                 }}
             >

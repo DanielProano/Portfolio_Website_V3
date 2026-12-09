@@ -1,5 +1,5 @@
 import { ReactNode } from 'react';
-import { AppRouterCacheProvider } from '@mui/material-nextjs/v14-appRouter';
+import { AppRouterCacheProvider } from '@mui/material-nextjs/v16-appRouter';
 import { TopBar } from '@shared/components';
 import { Analytics } from "@vercel/analytics/next";
 import { SpeedInsights } from "@vercel/speed-insights/next"
@@ -16,12 +16,9 @@ export const viewport = {
 
 export const metadata = {
   metadataBase: new URL('https://dannyproano.com'),
-  title: 'Daniel Proano | Embedded Security Engineer',
-  description: 'An embedded security engineer at Purdue University at the intersection of autonomous systems, embedded development, and robotics hardware',
+  title: 'Daniel Proano',
   openGraph: {
-    title: 'Daniel Proano | Embedded Security Engineer',
-    description: 'An embedded security engineer at Purdue University at the intersection of autonomous systems, embedded development, and robotics hardware',
-    images: [{ url: '/profile/self_autonomous.jpg' }],
+    title: 'Daniel Proano',
   },
 };
 
